@@ -1,0 +1,36 @@
+from tkinter import *
+import mysql.connector
+con=mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="hits1234",
+    database="India"
+)
+cur=con.cursor()
+def add():
+    cur.execute("insert into student(name,mark) values(%s,%s)",(e1.get(),e2.get()))
+    con.commit()
+    e1.delete(0,END)
+    e2.delete(0,END)
+def avg():
+    cur.execute("select avg(mark) from student")
+    a=cur.fetchone()
+    l4.config(text="average=%.2f" % a[0])
+
+root=Tk()
+root.geometry("500x450")
+root.title("STUDENT MARKS")
+
+Label(root,text="NAME").pack()
+e1=Entry(root)
+e1.pack()
+
+Label(root,text="MARKS").pack()
+e2=Entry(root)
+e2.pack()
+
+Button(root,text="Add",command=add).pack()
+Button(root,text="Average",command=avg).pack()
+l4=Label(root,text=" ")
+l4.pack(pady=10)
+root.mainloop()
